@@ -1,0 +1,160 @@
+.foldnav-bar {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--background-primary);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, .14);
+  color: var(--text-normal);
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+}
+.foldnav-bar.is-hidden { display: none !important; }
+.foldnav-button {
+  --icon-size: 26px;
+  --icon-stroke: 2px;
+  border-radius: 999px;
+  width: 56px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-normal);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.foldnav-bar .foldnav-button svg,
+.foldnav-bar .foldnav-button .svg-icon {
+  width: 26px !important;
+  height: 26px !important;
+  stroke-width: 2px !important;
+}
+.foldnav-button:active { background: var(--background-modifier-hover); }
+.foldnav-button.is-disabled { color: var(--text-faint); opacity: .55; }
+.foldnav-button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.foldnav-tab-count {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Menu bottom sheet */
+.foldnav-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0);
+  transition: background .2s ease;
+}
+.foldnav-sheet-overlay.is-open { background: rgba(0, 0, 0, .14); }
+.foldnav-sheet {
+  width: 100%;
+  max-width: 560px;
+  box-sizing: border-box;
+  padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-radius: 28px 28px 0 0;
+  background: var(--background-secondary);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, .12);
+  transform: translateY(100%);
+  transition: transform .22s ease-out;
+  max-height: 75vh;
+  display: flex;
+  flex-direction: column;
+}
+.foldnav-sheet-overlay.is-open .foldnav-sheet { transform: translateY(0); }
+.foldnav-sheet-handle {
+  width: 40px; height: 4px; border-radius: 2px; flex-shrink: 0;
+  margin: 0 auto 14px; background: var(--text-normal); opacity: .7;
+}
+.foldnav-sheet-card {
+  overflow-y: auto;
+  border-radius: 20px;
+  background: var(--background-primary);
+  padding: 0 16px;
+}
+.foldnav-sheet-row {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  min-height: 52px; height: auto; padding: 10px 2px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  box-sizing: border-box;
+  color: var(--text-normal); font-size: var(--font-ui-medium);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.foldnav-sheet-row:last-child { border-bottom: 0; }
+.foldnav-sheet-row:active { background: var(--background-modifier-hover); }
+.foldnav-sheet-icon { display: flex; flex-shrink: 0; color: var(--text-normal); }
+.foldnav-sheet-icon svg, .foldnav-sheet-icon .svg-icon { width: 22px !important; height: 22px !important; }
+.foldnav-sheet-empty { padding: 16px 0; color: var(--text-muted); }
+
+/* Tab switcher modal: a single card with divider rows, like the native menu */
+.foldnav-tabs-modal, .foldnav-commands-modal { max-width: 560px; width: calc(100vw - 32px); }
+.foldnav-tab-list {
+  max-height: 60vh; overflow-y: auto;
+  border-radius: 20px; background: var(--background-secondary);
+  padding: 0 6px;
+}
+.foldnav-tab-row {
+  display: flex; align-items: center; gap: 4px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.foldnav-tab-row:last-child { border-bottom: 0; }
+.foldnav-tab-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
+  min-height: 56px; padding: 8px 10px; border-radius: 12px;
+  color: var(--text-normal); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.foldnav-tab-main:active, .foldnav-tab-close:active { background: var(--background-modifier-hover); }
+.foldnav-tab-row.is-active .foldnav-tab-title { color: var(--interactive-accent); }
+.foldnav-tab-icon { display: flex; color: var(--text-muted); flex-shrink: 0; }
+.foldnav-tab-icon svg, .foldnav-tab-icon .svg-icon { width: 22px !important; height: 22px !important; }
+.foldnav-tab-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.foldnav-tab-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.foldnav-tab-sub { font-size: var(--font-ui-smaller); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.foldnav-tab-badge {
+  flex-shrink: 0; font-size: var(--font-ui-smaller); padding: 2px 10px; border-radius: 999px;
+  background: var(--interactive-accent); color: var(--text-on-accent);
+}
+.foldnav-tab-close {
+  flex-shrink: 0; width: 48px; height: 48px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.foldnav-tab-close svg, .foldnav-tab-close .svg-icon {
+  width: 22px !important; height: 22px !important; stroke-width: 2px !important;
+}
+.foldnav-tab-footer { display: flex; justify-content: flex-end; margin-top: 14px; }
+.foldnav-command-filter { width: 100%; margin-bottom: 8px; }
+.foldnav-command-list { display: flex; flex-direction: column; gap: 2px; max-height: 60vh; overflow-y: auto; }
+.foldnav-command-row {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; height: auto;
+  padding: 8px 10px; border-radius: 8px;
+  color: var(--text-normal); cursor: pointer;
+}
+.foldnav-command-row:active { background: var(--background-modifier-active-hover); }
+.foldnav-command-id { font-family: var(--font-monospace); font-size: var(--font-ui-smaller); color: var(--text-muted); word-break: break-all; }
+.foldnav-command-empty { color: var(--text-muted); padding: 8px; }
