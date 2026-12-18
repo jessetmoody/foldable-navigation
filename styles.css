@@ -17,7 +17,8 @@
   max-width: calc(100vw - 24px);
   box-sizing: border-box;
 }
-.foldnav-bar.is-hidden { display: none !important; }
+.foldnav-bar.is-hidden,
+body.foldnav-grid-open .foldnav-bar { display: none !important; }
 .foldnav-button {
   --icon-size: 26px;
   --icon-stroke: 2px;
@@ -111,43 +112,98 @@
 .foldnav-sheet-icon svg, .foldnav-sheet-icon .svg-icon { width: 22px !important; height: 22px !important; }
 .foldnav-sheet-empty { padding: 16px 0; color: var(--text-muted); }
 
-/* Tab switcher modal: a single card with divider rows, like the native menu */
-.foldnav-tabs-modal, .foldnav-commands-modal { max-width: 560px; width: calc(100vw - 32px); }
-.foldnav-tab-list {
-  max-height: 60vh; overflow-y: auto;
-  border-radius: 20px; background: var(--background-secondary);
-  padding: 0 6px;
+/* Tab switcher: full-screen grid, like the phone layout */
+.modal-container.foldnav-grid-container .modal-bg { opacity: 1 !important; background: var(--background-secondary) !important; }
+.modal.foldnav-grid-modal {
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  max-width: none !important; max-height: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 0 !important; margin: 0 !important;
+  background: var(--background-secondary) !important;
+  display: flex; flex-direction: column;
 }
-.foldnav-tab-row {
-  display: flex; align-items: center; gap: 4px;
-  border-bottom: 1px solid var(--background-modifier-border);
+.modal.foldnav-grid-modal .modal-close-button,
+.modal.foldnav-grid-modal .modal-header,
+.modal.foldnav-grid-modal .modal-title { display: none !important; }
+.modal.foldnav-grid-modal .modal-content {
+  flex: 1; min-height: 0; padding: 0 !important; margin: 0 !important;
+  display: flex; flex-direction: column; overflow: hidden;
 }
-.foldnav-tab-row:last-child { border-bottom: 0; }
-.foldnav-tab-main {
-  flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
-  min-height: 56px; padding: 8px 10px; border-radius: 12px;
-  color: var(--text-normal); cursor: pointer; -webkit-tap-highlight-color: transparent;
+.foldnav-grid-scroll {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column;
 }
-.foldnav-tab-main:active, .foldnav-tab-close:active { background: var(--background-modifier-hover); }
-.foldnav-tab-row.is-active .foldnav-tab-title { color: var(--interactive-accent); }
-.foldnav-tab-icon { display: flex; color: var(--text-muted); flex-shrink: 0; }
-.foldnav-tab-icon svg, .foldnav-tab-icon .svg-icon { width: 22px !important; height: 22px !important; }
-.foldnav-tab-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.foldnav-tab-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.foldnav-tab-sub { font-size: var(--font-ui-smaller); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.foldnav-tab-badge {
-  flex-shrink: 0; font-size: var(--font-ui-smaller); padding: 2px 10px; border-radius: 999px;
-  background: var(--interactive-accent); color: var(--text-on-accent);
+.foldnav-grid {
+  margin-top: auto; flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 24px 20px;
+  align-content: start;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 20px 24px;
 }
-.foldnav-tab-close {
-  flex-shrink: 0; width: 48px; height: 48px; border-radius: 999px;
+.foldnav-grid-item { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.foldnav-grid-card {
+  position: relative; width: 100%; aspect-ratio: 9 / 10;
+  border-radius: 22px; overflow: hidden;
+  background: var(--background-primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .10);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.foldnav-grid-card.is-active { box-shadow: 0 0 0 3px var(--interactive-accent), 0 2px 10px rgba(0, 0, 0, .10); }
+.foldnav-grid-card:active { filter: brightness(.96); }
+.foldnav-grid-preview { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.foldnav-grid-preview.is-icon { display: flex; align-items: center; justify-content: center; }
+.foldnav-grid-icon { display: flex; color: var(--text-normal); }
+.foldnav-grid-icon svg, .foldnav-grid-icon .svg-icon { width: 40px !important; height: 40px !important; stroke-width: 1.75px !important; }
+.foldnav-grid-preview-inner {
+  position: absolute; top: 0; left: 0; transform-origin: top left;
+  overflow: hidden; pointer-events: none; user-select: none;
+  padding: 26px 30px; box-sizing: border-box;
+  color: var(--text-normal); font-size: 17px; line-height: 1.5;
+}
+.foldnav-preview-title {
+  font-size: 28px; font-weight: 700; line-height: 1.2;
+  margin: 0 64px 14px 0; overflow-wrap: anywhere;
+}
+.foldnav-preview-body > :first-child { margin-top: 0; }
+.foldnav-grid-preview-inner.is-from-end { display: flex; flex-direction: column; }
+.foldnav-grid-preview-inner.is-from-end .foldnav-preview-body {
+  flex: 1; min-height: 0; overflow: hidden;
+}
+.foldnav-grid-preview-inner.is-from-end .foldnav-preview-body > :last-child { margin-bottom: 0; }
+.foldnav-preview-body img { max-width: 100%; }
+.foldnav-grid-close {
+  position: absolute; top: 10px; right: 10px; z-index: 1;
+  width: 40px; height: 40px; border-radius: 999px;
   display: flex; align-items: center; justify-content: center;
-  color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: var(--background-secondary); color: var(--text-normal);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.foldnav-tab-close svg, .foldnav-tab-close .svg-icon {
-  width: 22px !important; height: 22px !important; stroke-width: 2px !important;
+.foldnav-grid-close svg, .foldnav-grid-close .svg-icon { width: 22px !important; height: 22px !important; stroke-width: 2px !important; }
+.foldnav-grid-close:active { background: var(--background-modifier-hover); }
+.foldnav-grid-label {
+  max-width: 100%; font-weight: 600; font-size: var(--font-ui-medium);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-normal);
 }
-.foldnav-tab-footer { display: flex; justify-content: flex-end; margin-top: 14px; }
+.foldnav-grid-footer {
+  flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--background-secondary);
+}
+.foldnav-grid-footer-btn {
+  min-width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+  border-radius: 999px; color: var(--text-normal); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.foldnav-grid-new svg, .foldnav-grid-new .svg-icon { width: 28px !important; height: 28px !important; stroke-width: 2px !important; }
+.foldnav-grid-done { padding: 0 8px; font-size: var(--font-ui-large, 20px); font-weight: 600; }
+.foldnav-grid-count {
+  display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 12px; border-radius: 999px;
+  font-size: var(--font-ui-large, 20px); font-weight: 600; color: var(--text-normal); cursor: pointer;
+}
+.foldnav-grid-chevron { display: flex; }
+.foldnav-grid-chevron svg, .foldnav-grid-chevron .svg-icon { width: 20px !important; height: 20px !important; }
+.foldnav-grid-footer-btn:active, .foldnav-grid-count:active { background: var(--background-modifier-hover); }
+
 .foldnav-command-filter { width: 100%; margin-bottom: 8px; }
 .foldnav-command-list { display: flex; flex-direction: column; gap: 2px; max-height: 60vh; overflow-y: auto; }
 .foldnav-command-row {

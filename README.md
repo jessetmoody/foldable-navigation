@@ -10,7 +10,7 @@ When a foldable phone such as the Motorola Razr Fold is unfolded, Obsidian switc
 - **Back** and **Forward**, which grey out when there is no history.
 - **Search**, which opens global search.
 - **New tab** (+).
-- **Tabs**, showing how many tabs are open. Tap it for a list of open tabs where you can switch to a tab or close it.
+- **Tabs**, showing how many tabs are open. Tap it for a full-screen grid of tab previews, like the phone layout's tab view. The cards sit at the bottom of the screen, within easy reach of your thumbs. Tap a card to switch to that tab, or tap × to close it. The bar along the bottom has New tab, a tab count with **Close other tabs** and **Close all tabs**, and Done.
 - **Menu** (☰), a bottom sheet with your ribbon actions, including ones added by other plugins.
 - The bar appears only when the workspace is wide enough, so it stays out of the way when the phone is folded.
 - It hides while the on-screen keyboard is open.
@@ -39,6 +39,8 @@ When a foldable phone such as the Motorola Razr Fold is unfolded, Obsidian switc
 | Show … button | Shows or hides each button. |
 | Hide when keyboard is open | Hides the bar while typing. |
 | Include sidebar panes in tab switcher | Also lists sidebar views, such as the file explorer, in the tab switcher. |
+| Show tab previews in tab switcher | Shows part of each open note on its card. Other kinds of tab show an icon. Turn this off to show icons for every tab. |
+| Tab preview shows | Whether a card shows the end of the note (default) or its start. |
 | Search / New tab command ID | Overrides the command a button runs. **Browse command IDs** lists every installed command; tap one to copy its ID. |
 
 ## Commands
@@ -56,7 +58,7 @@ When a foldable phone such as the Motorola Razr Fold is unfolded, Obsidian switc
 
 ## Privacy
 
-The plugin makes no network requests and does not read or change any files in your vault.
+The plugin makes no network requests and never changes your files. To draw tab previews, it reads each open note on your device. Embedded notes and remote images are left out of previews, and code blocks are shown as plain text, so plugins like Dataview don't run inside them.
 
 ## Support
 

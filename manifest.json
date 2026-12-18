@@ -1,7 +1,7 @@
 {
   "id": "foldable-navigation",
   "name": "Foldable Navigation",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "minAppVersion": "1.5.0",
   "description": "Adds a floating bottom navigation bar with back, forward, search, new tab, tabs and menu buttons to wide and unfolded Android workspaces.",
   "author": "Jesse Moody",
